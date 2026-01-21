@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Play, Sparkles } from 'lucide-react';
 import { processSteps } from '../data/mockData';
@@ -6,6 +6,8 @@ import AnimatedBackground from '../components/AnimatedBackground';
 
 const Home = () => {
   const videoRef = useRef(null);
+  const heroRef = useRef(null);
+  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
 
   useEffect(() => {
     // Add animation classes on mount
@@ -15,27 +17,75 @@ const Home = () => {
         el.classList.add('animate-fade-in-up');
       }, index * 100);
     });
+
+    // Mouse tracking for hero section
+    const handleMouseMove = (e) => {
+      if (heroRef.current) {
+        const rect = heroRef.current.getBoundingClientRect();
+        const x = (e.clientX - rect.left - rect.width / 2) / rect.width;
+        const y = (e.clientY - rect.top - rect.height / 2) / rect.height;
+        setMousePosition({ x, y });
+      }
+    };
+
+    const heroElement = heroRef.current;
+    if (heroElement) {
+      heroElement.addEventListener('mousemove', handleMouseMove);
+    }
+
+    return () => {
+      if (heroElement) {
+        heroElement.removeEventListener('mousemove', handleMouseMove);
+      }
+    };
   }, []);
+
+  // Calculate displacement for text based on mouse position
+  const getTextTransform = (intensity = 1) => {
+    const maxDisplacement = 15 * intensity;
+    const x = mousePosition.x * maxDisplacement;
+    const y = mousePosition.y * maxDisplacement;
+    return `translate(${x}px, ${y}px)`;
+  };
 
   return (
     <div className="bg-[#0a0a0a] text-white relative">
       <AnimatedBackground />
       
-      {/* Hero Section - Bold & Dramatic */}
-      <section className="relative min-h-screen flex flex-col items-center justify-center px-8 md:px-12 pt-32 pb-20">
+      {/* Hero Section - Bold & Dramatic with Pointer Interaction */}
+      <section 
+        ref={heroRef}
+        className="relative min-h-screen flex flex-col items-center justify-center px-8 md:px-12 pt-32 pb-20"
+      >
         <div className="max-w-[90rem] w-full mx-auto">
-          {/* Massive Headline */}
+          {/* Massive Headline with Interactive Text */}
           <div className="mb-16 animate-fade-in">
             <h1 className="text-7xl md:text-[12rem] lg:text-[16rem] font-black uppercase leading-[0.85] tracking-tighter mb-8">
-              Design
+              <span 
+                className="inline-block transition-transform duration-200 ease-out"
+                style={{ transform: getTextTransform(0.8) }}
+              >
+                Design
+              </span>
               <br />
-              <span className="text-white">
+              <span 
+                className="inline-block transition-transform duration-300 ease-out text-white"
+                style={{ transform: getTextTransform(1.2) }}
+              >
                 That
               </span>
               <br />
-              Inspires
+              <span 
+                className="inline-block transition-transform duration-250 ease-out"
+                style={{ transform: getTextTransform(1) }}
+              >
+                Inspires
+              </span>
             </h1>
-            <p className="text-xl md:text-3xl text-gray-400 max-w-3xl font-light">
+            <p 
+              className="text-xl md:text-3xl text-gray-400 max-w-3xl font-light transition-transform duration-300 ease-out"
+              style={{ transform: getTextTransform(0.5) }}
+            >
               We craft digital experiences that don't just look good—they perform, convert, and leave lasting impressions.
             </p>
           </div>
