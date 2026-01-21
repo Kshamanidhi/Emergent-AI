@@ -37,30 +37,21 @@ const Navbar = () => {
             : 'bg-transparent'
         } rounded-full px-6 md:px-8`}>
           <div className="flex items-center justify-between h-20">
-            {/* Logo with smooth transition */}
+            {/* Logo */}
             <Link 
               to="/" 
-              className="flex items-center relative"
+              className="flex items-center"
               onMouseEnter={() => setIsLogoHovered(true)}
               onMouseLeave={() => setIsLogoHovered(false)}
             >
-              <div className="relative w-[51px] h-12">
-                <img 
-                  src="https://customer-assets.emergentagent.com/job_066b353f-8743-4520-b157-4df2cff483c4/artifacts/av3gyn8v_Property%201%3DFrame%20502.svg"
-                  alt="Wormit"
-                  className={`absolute inset-0 h-12 smooth-transition ${
-                    isLogoHovered ? 'opacity-0 scale-95' : 'opacity-100 scale-100'
-                  }`}
-                />
-                <img 
-                  src="https://customer-assets.emergentagent.com/job_066b353f-8743-4520-b157-4df2cff483c4/artifacts/fygt2exc_Property%201%3DFrame%20501.svg"
-                  alt="Wormit Wordmark"
-                  className={`absolute inset-0 h-12 smooth-transition ${
-                    isLogoHovered ? 'opacity-100 scale-100' : 'opacity-0 scale-95'
-                  }`}
-                  style={{ width: 'auto' }}
-                />
-              </div>
+              <img 
+                src={isLogoHovered 
+                  ? "https://customer-assets.emergentagent.com/job_066b353f-8743-4520-b157-4df2cff483c4/artifacts/fygt2exc_Property%201%3DFrame%20501.svg"
+                  : "https://customer-assets.emergentagent.com/job_066b353f-8743-4520-b157-4df2cff483c4/artifacts/av3gyn8v_Property%201%3DFrame%20502.svg"
+                }
+                alt="Wormit"
+                className="h-12 transition-all duration-300 ease-in-out"
+              />
             </Link>
 
             {/* Desktop Navigation */}
