@@ -59,6 +59,13 @@ Build a fully functional design agency website for "Wormit" including:
 
 ### ✅ Completed Features
 
+**Design Updates (Latest):**
+- Changed font from Inter to Space Grotesk for a more modern, clean aesthetic
+- Redesigned hero section with centered rectangular video frame (16:9 aspect ratio)
+- "Branding → Product → Experiment" text positioned clearly below video frame
+- Fixed Our Fuel section: removed excessive drop shadow (hover-lift reduced from 8px to 4px)
+- Improved visual hierarchy and spacing throughout
+
 **Components:**
 - Navbar with logo hover effect and mobile menu
 - Footer with social links and contact info
@@ -66,11 +73,11 @@ Build a fully functional design agency website for "Wormit" including:
 
 **Pages:**
 1. **Home**
-   - Full viewport hero with autoplay video placeholder
-   - Play button overlay
-   - "Branding → Product → Experiment" flow
+   - Centered rectangular video frame with play button (16:9 aspect ratio)
+   - "Branding → Product → Experiment" flow below video
+   - Supporting descriptive text
    - Vision section: "From bucket to breakthrough" / "You think, we shape & ship"
-   - Our Fuel section: 4-step process (Curiosity, Craft, Ship, Learn)
+   - Our Fuel section: 4-step process (Curiosity, Craft, Ship, Learn) with fixed styling
    - Featured work preview (2 projects)
    - CTA section
 
