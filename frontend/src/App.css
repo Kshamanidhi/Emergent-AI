@@ -1,8 +1,8 @@
-/* Wormit Design Agency - Custom Styles */
+/* Wormit Design Agency - Extraordinary Styles */
 
 .App {
   min-height: 100vh;
-  background-color: #1a1c1b;
+  background-color: #0a0a0a;
 }
 
 /* Smooth scrolling */
@@ -10,22 +10,22 @@ html {
   scroll-behavior: smooth;
 }
 
-/* Custom scrollbar */
+/* Custom scrollbar - Refined */
 ::-webkit-scrollbar {
-  width: 10px;
+  width: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #1a1c1b;
+  background: #0a0a0a;
 }
 
 ::-webkit-scrollbar-thumb {
   background: #125CFA;
-  border-radius: 5px;
+  border-radius: 10px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #0d4dd6;
+  background: #0066FF;
 }
 
 /* Selection color */
@@ -34,46 +34,22 @@ html {
   color: white;
 }
 
-/* Navigation Link Styles */
-.nav-link {
-  position: relative;
-  padding: 0.5rem 1rem;
-  text-decoration: none;
-}
-
-.nav-link::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  width: 0;
-  height: 2px;
-  background-color: #125CFA;
-  transform: translateX(-50%);
-  transition: width 0.3s ease;
-}
-
-.nav-link:hover::after {
-  width: 80%;
-}
-
 /* Smooth transitions utility */
 .smooth-transition {
   transition: all 0.3s cubic-bezier(0.455, 0.03, 0.515, 0.955);
 }
 
 .smooth-transition-long {
-  transition: all 0.5s cubic-bezier(0.455, 0.03, 0.515, 0.955);
+  transition: all 0.6s cubic-bezier(0.455, 0.03, 0.515, 0.955);
 }
 
-/* Hover effects */
+/* Hover effects - Refined */
 .hover-lift {
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .hover-lift:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 10px 30px rgba(18, 92, 250, 0.2);
+  transform: translateY(-4px);
 }
 
 .hover-scale {
@@ -81,7 +57,7 @@ html {
 }
 
 .hover-scale:hover {
-  transform: scale(1.02);
+  transform: scale(1.05);
 }
 
 .hover-glow {
@@ -89,7 +65,7 @@ html {
 }
 
 .hover-glow:hover {
-  box-shadow: 0 0 30px rgba(18, 92, 250, 0.3);
+  box-shadow: 0 0 40px rgba(18, 92, 250, 0.5), 0 0 80px rgba(18, 92, 250, 0.3);
 }
 
 /* Text utilities */
@@ -107,5 +83,13 @@ input:focus-visible,
 textarea:focus-visible,
 select:focus-visible {
   outline: 2px solid #125CFA;
-  outline-offset: 2px;
+  outline-offset: 4px;
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, #125CFA 0%, #00D4FF 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
