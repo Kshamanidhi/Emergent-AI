@@ -18,47 +18,35 @@ const Home = () => {
 
   return (
     <div className="bg-[#1a1c1b] text-white">
-      {/* Hero Section - Full VH */}
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
-        {/* Video Placeholder */}
-        <div className="absolute inset-0 z-0">
-          <div className="relative w-full h-full bg-[#302f2c]">
+      {/* Hero Section - Centered Frame */}
+      <section className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden pt-32 pb-20 px-8 md:px-12">
+        <div className="max-w-[87.5rem] w-full mx-auto flex flex-col items-center">
+          {/* Video Frame - Rectangular */}
+          <div className="w-full max-w-5xl aspect-video bg-[#302f2c] rounded-2xl overflow-hidden mb-12 animate-scale-in relative group">
             {/* Video placeholder with play icon */}
-            <div className="absolute inset-0 flex items-center justify-center">
-              <div className="relative w-full h-full bg-gradient-to-br from-[#125CFA]/20 to-transparent">
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <button 
-                    className="w-24 h-24 rounded-full bg-[#125CFA] flex items-center justify-center hover:scale-110 smooth-transition hover-glow"
-                    aria-label="Play video"
-                  >
-                    <Play size={40} fill="white" className="text-white ml-1" />
-                  </button>
-                </div>
-              </div>
+            <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-[#125CFA]/10 to-transparent">
+              <button 
+                className="w-20 h-20 rounded-full bg-[#125CFA] flex items-center justify-center hover:scale-110 smooth-transition hover-glow"
+                aria-label="Play video"
+              >
+                <Play size={36} fill="white" className="text-white ml-1" />
+              </button>
             </div>
-            {/* Dark overlay for text readability */}
-            <div className="absolute inset-0 bg-gradient-to-t from-[#1a1c1b] via-[#1a1c1b]/60 to-transparent"></div>
           </div>
-        </div>
-
-        {/* Hero Content */}
-        <div className="relative z-10 max-w-[87.5rem] mx-auto px-8 md:px-12 text-center">
-          <h1 className="text-6xl md:text-8xl lg:text-9xl font-black uppercase leading-none mb-8 animate-text-reveal">
-            Design that
-            <br />
-            <span className="text-[#125CFA]">Moves</span>
-          </h1>
           
           {/* Branding → Product → Experiment */}
-          <div className="absolute bottom-32 left-1/2 transform -translate-x-1/2 w-full">
-            <div className="flex items-center justify-center space-x-6 text-xl md:text-2xl font-semibold animate-fade-in delay-500">
-              <span className="text-[#125CFA]">Branding</span>
-              <ArrowRight className="text-[#888680]" size={24} />
-              <span className="text-[#125CFA]">Product</span>
-              <ArrowRight className="text-[#888680]" size={24} />
-              <span className="text-[#125CFA]">Experiment</span>
-            </div>
+          <div className="flex items-center justify-center space-x-4 md:space-x-6 text-lg md:text-2xl font-medium animate-fade-in delay-200 mb-8">
+            <span className="text-white">Branding</span>
+            <ArrowRight className="text-[#888680]" size={24} />
+            <span className="text-white">Product</span>
+            <ArrowRight className="text-[#888680]" size={24} />
+            <span className="text-white">Experiment</span>
           </div>
+
+          {/* Supporting Text */}
+          <p className="text-[#888680] text-base md:text-lg max-w-2xl text-center animate-fade-in delay-300">
+            We build identities, launch interfaces, and run experiments that sharpen decisions.
+          </p>
         </div>
       </section>
 
@@ -92,10 +80,10 @@ const Home = () => {
             {processSteps.map((step, index) => (
               <div 
                 key={step.step}
-                className="animate-on-scroll opacity-0 hover-lift"
+                className="animate-on-scroll opacity-0"
                 style={{ animationDelay: `${index * 0.15}s` }}
               >
-                <div className="bg-[#1a1c1b] p-8 rounded-2xl border border-[#125CFA]/20 hover:border-[#125CFA] smooth-transition">
+                <div className="bg-[#1a1c1b] p-8 rounded-2xl border border-[#125CFA]/20 hover:border-[#125CFA] smooth-transition h-full">
                   <div className="text-[#125CFA] text-5xl font-black mb-4">{step.step}</div>
                   <h4 className="text-2xl font-bold mb-3">{step.title}</h4>
                   <p className="text-[#888680] leading-relaxed">{step.description}</p>
